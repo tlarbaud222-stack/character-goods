@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>위스퍼크래프츠 캐릭터 굿즈 갤러리</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1216);--card:light-dark(#fff,#24191e);--ink:light-dark(#2b1d23,#f6e9ee);--mut:light-dark(#86707a,#b9a2ac);--line:light-dark(#f1dce4,#3a2a31);--pink:#ff4f8b;--pinkbg:light-dark(#ffe3ee,#4a2232);--top:light-dark(#ff4f8b,#7a1d42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--top);color:#fff;padding:22px 16px 0}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:400 clamp(28px,5vw,44px)/1.05 "Gowun Dodum",sans-serif;margin:0 0 6px}
+.sub{margin:0 0 16px;opacity:.9;font-size:14px}
+.tabs{display:flex;gap:6px;padding-bottom:0;scroll-snap-type:x proximity}
+.tabs button{flex:none;border:0;border-radius:14px 14px 0 0;padding:10px 14px;background:rgba(255,255,255,.18);color:#fff;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--pink);font-weight:800}
+.tabs small{opacity:.8;margin-left:4px}
+</style>
+<header><div class="wrap">
+<h1>산리오·치이카와·짱구 3,011개, 사진으로 고르기</h1>
+<p class="sub">위스퍼크래프츠 전체 가격표(12월 12일 업데이트) 기준 · 가격은 위안(¥)</p>
+<nav class="tabs scroll" id="tabs" role="tablist"></nav>
+</div></header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;cursor:pointer;min-height:36px}
+.chip[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+#q{flex:1 1 200px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:16px;background:var(--card);min-height:40px}
+select{border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--card);min-height:40px}
+.pick{margin-left:auto;display:flex;gap:6px;align-items:center}
+.pick button{border:0;border-radius:10px;padding:8px 12px;background:var(--pinkbg);color:var(--ink);cursor:pointer;min-height:40px}
+.pick button.on{background:var(--pink);color:#fff}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+</style>
+<div class="bar"><div class="wrap">
+<div class="chips" id="st"></div>
+<input id="q" type="search" placeholder="상품명·코드 검색 (예: 毛绒, 手表, 34364)">
+<select id="ty" aria-label="상품유형"></select>
+<select id="so" aria-label="정렬">
+<option value="0">기본순(신상→재고→예약)</option><option value="1">대리가 낮은순</option><option value="2">대리가 높은순</option><option value="3">소매가 대비 저렴한순</option>
+</select>
+<div class="pick"><button id="foldAll">긴 사진 모두 펼치기</button><button id="onlyPick">★ 후보만</button><button id="copy">후보 목록 복사</button></div>
+</div></div>
+
+<style>
+main{padding:14px 16px 40px}
+.meta{color:var(--mut);font-size:13px;margin:0 0 12px;display:flex;gap:10px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.c .iw{position:relative}
+.c .im{aspect-ratio:1;background:var(--pinkbg);display:flex;align-items:center;justify-content:center;cursor:zoom-in;border:0;padding:0;width:100%;position:relative;overflow:hidden}
+.c .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.c.tall .im img{object-fit:cover;object-position:top}
+.c.tall:not(.open) .im::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(transparent,var(--card))}
+.c.open .im{aspect-ratio:auto}.c.open .im img{position:static;height:auto}
+.fold{display:none;position:absolute;left:50%;bottom:6px;transform:translateX(-50%);z-index:2;border:0;border-radius:99px;padding:6px 14px;min-height:34px;background:var(--pink);color:#fff;font-size:12.5px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.2);white-space:nowrap}
+.c.tall .fold{display:block}.c.open .fold{position:static;transform:none;margin:6px auto 0}
+.c .b{padding:8px 10px 10px;display:flex;flex-direction:column;gap:3px;flex:1}
+.bd{font-size:11px;border-radius:6px;padding:1px 6px;align-self:flex-start;font-weight:600}
+.r0{background:#ff4f8b;color:#fff}.r1{background:#ffb020;color:#2b1d23}.r2{background:#20b07a;color:#fff}.r3{background:light-dark(#eee,#3b3036);color:var(--ink)}.r4{background:transparent;color:var(--mut);border:1px solid var(--line)}
+.nm{font-size:13px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pr{display:flex;align-items:baseline;gap:6px;margin-top:auto;padding-top:4px}
+.pr b{font-size:18px;color:var(--pink)}.pr s{color:var(--mut);font-size:12px;text-decoration:none}
+.sm{font-size:11.5px;color:var(--mut)}
+.star{position:absolute;top:6px;right:6px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:20px;cursor:pointer;color:#c9b3bd;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.star.on{color:var(--pink)}
+.c.picked{border-color:var(--pink);box-shadow:0 0 0 2px var(--pink)}
+#more{display:block;margin:20px auto 0;border:0;border-radius:12px;background:var(--pink);color:#fff;padding:12px 26px;min-height:44px;cursor:pointer}
+.empty{padding:40px;text-align:center;color:var(--mut)}
+</style>
+<main><div class="wrap">
+<p class="meta"><span id="cnt"></span><span id="load"></span><span>표시: 대리가/개 · 소매가 · 1세트 수량 · 박스당 세트</span></p>
+<div class="grid" id="grid"></div>
+<button id="more" hidden>더 보기</button>
+</div></main>
+
+<style>
+dialog{border:0;border-radius:16px;padding:0;max-width:min(560px,94vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(30,10,20,.6)}
+dialog img{width:100%;display:block;background:var(--pinkbg);max-height:80vh;object-fit:contain}
+dialog .d{padding:14px 16px}
+dialog table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+dialog td{padding:4px 0;border-bottom:1px solid var(--line)}dialog td:last-child{text-align:right}
+dialog .x{display:flex;gap:8px;margin-top:12px}
+dialog .x button{flex:1;border:0;border-radius:10px;padding:10px;min-height:44px;cursor:pointer;background:var(--pinkbg)}
+dialog .x .p{background:var(--pink);color:#fff}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#2b1d23;color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.show{opacity:1}
+</style>
+<dialog id="dlg"><img id="dimg" alt=""><div class="d"><div id="dbody"></div><div class="x"><button class="p" id="dpick"></button><button id="dclose">닫기</button></div></div></dialog>
+<div id="toast"></div>
+
+<script>
+{
+const IPS=['헬로키티','쿠로미','마이멜로디','시나모롤','폼폼푸린','포차코','산리오 패밀리','기타 산리오','치이카와','짱구'];
+const ST=[['all','전체'],['0','신상'],['1','인기'],['2','재고 있음'],['3','예약 가능'],['4','정보 없음']];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f1=n=>n==null?'-':(Math.round(n*10)/10).toLocaleString('ko-KR');
+let opened=new Set(),allOpen=false,tallSet=new Set(),items=[],thumbs={},loaded=new Set(),tab=0,st='all',ty='',so='0',q='',only=false,shown=60;
+let picks=new Set();try{picks=new Set(JSON.parse(localStorage.getItem('wc-picks')||'[]'))}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('wc-ui')||'{}');if(s.tab!=null)tab=s.tab}catch(e){}
+const savePicks=()=>{try{localStorage.setItem('wc-picks',JSON.stringify([...picks]))}catch(e){}};
+const saveUi=()=>{try{localStorage.setItem('wc-ui',JSON.stringify({tab}))}catch(e){}};
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1800)};
+// record: [code,ip,status,rank,type,name,unit,retail,setq,setp,spb,boxp,hasImg]
+function tabs(){const c=IPS.map((n,i)=>items.filter(r=>r[1]===i).length);
+ $('tabs').innerHTML=IPS.map((n,i)=>`<button role="tab" aria-selected="${i===tab}" data-i="${i}">${esc(n)}<small>${c[i]}</small></button>`).join('');}
+function chips(){$('st').innerHTML=ST.map(([k,l])=>`<button class="chip" aria-pressed="${k===st}" data-k="${k}">${l}</button>`).join('')}
+function types(){const set=[...new Set(items.filter(r=>r[1]===tab).map(r=>r[4]))].sort();if(!set.includes(ty))ty='';
+ $('ty').innerHTML='<option value="">모든 유형</option>'+set.map(t=>`<option${t===ty?' selected':''}>${esc(t)}</option>`).join('');}
+function list(){let L=only?items.filter(r=>picks.has(r[0])):items.filter(r=>r[1]===tab);
+ if(st!=='all')L=L.filter(r=>r[3]==st);if(ty&&!only)L=L.filter(r=>r[4]===ty);
+ if(q){const s=q.toLowerCase();L=L.filter(r=>r[5].toLowerCase().includes(s)||r[0].includes(s))}
+ const u=r=>r[6]??1e9;if(so==='1')L=[...L].sort((a,b)=>u(a)-u(b));if(so==='2')L=[...L].sort((a,b)=>u(b)-u(a));
+ if(so==='3')L=[...L].sort((a,b)=>(a[6]/a[7]||9)-(b[6]/b[7]||9));return L}
+function card(r){const p=picks.has(r[0]),src=thumbs[r[0]],t=tallSet.has(r[0]),o=t&&(allOpen||opened.has(r[0]));
+ return `<article class="c${p?' picked':''}${t?' tall':''}${o?' open':''}" data-c="${esc(r[0])}"><div class="iw"><button class="im" data-z="${esc(r[0])}" aria-label="크게 보기">${src?`<img loading="lazy" alt="" src="${src}">`:'<span class="sm">'+(r[12]?'사진 불러오는 중':'사진 없음')+'</span>'}</button><button class="fold" data-f="${esc(r[0])}">${o?'접기 ▴':'펼치기 ▾'}</button></div>
+ <button class="star${p?' on':''}" data-s="${esc(r[0])}" aria-label="취급 후보">${p?'★':'☆'}</button>
+ <div class="b"><span class="bd r${r[3]}">${esc(r[2])}</span><div class="sm">${esc(r[4])}${only?' · '+esc(IPS[r[1]]):''}</div><div class="nm">${esc(r[5])}</div>
+ <div class="pr"><b>¥${f1(r[6])}</b><s>소매 ¥${f1(r[7])}</s></div><div class="sm">${f1(r[8])}개/세트 · 박스당 ${f1(r[10])}세트 · ${esc(r[0])}</div></div></article>`}
+async function need(ips){for(const i of ips){if(loaded.has(i))continue;loaded.add(i);$('load').textContent='사진 불러오는 중…';
+ try{const res=await fetch(`thumbs/ip${i}.json`);Object.assign(thumbs,await res.json())}catch(e){loaded.delete(i)}}
+ $('load').textContent='';draw()}
+function draw(){const L=list();$('cnt').textContent=only?`취급 후보 ${L.length}개`:`${IPS[tab]} ${L.length}개`;
+ $('grid').innerHTML=L.length?L.slice(0,shown).map(card).join(''):`<div class="empty">${only?'★를 눌러 취급 후보를 담아 보세요.':'조건에 맞는 상품이 없어요.'}</div>`;
+ $('more').hidden=L.length<=shown;$('more').textContent=`더 보기 (${Math.min(60,L.length-shown)}개 / 남은 ${L.length-shown}개)`;
+ $('foldAll').classList.toggle('on',allOpen);$('foldAll').textContent=allOpen?'긴 사진 모두 접기':'긴 사진 모두 펼치기';
+ $('onlyPick').classList.toggle('on',only);$('onlyPick').textContent=`★ 후보만 (${picks.size})`}
+function reset(){shown=60;draw()}
+function toggle(c){picks.has(c)?picks.delete(c):picks.add(c);savePicks();draw();if(dlgCode===c)dlgFill(c)}
+let dlgCode=null;
+function dlgFill(c){const r=items.find(x=>x[0]===c);if(!r)return;dlgCode=c;$('dimg').src=thumbs[c]||'';$('dimg').hidden=!thumbs[c];
+ $('dbody').innerHTML=`<span class="bd r${r[3]}">${esc(r[2])}</span> <span class="sm">${esc(IPS[r[1]])} · ${esc(r[4])}</span><p style="margin:6px 0 0">${esc(r[5])}</p>
+ <table><tr><td>대리가 / 개</td><td><b>¥${f1(r[6])}</b></td></tr><tr><td>소매가</td><td>¥${f1(r[7])}</td></tr><tr><td>1세트 (${f1(r[8])}개)</td><td>¥${f1(r[9])}</td></tr><tr><td>1박스 (${f1(r[10])}세트)</td><td>¥${f1(r[11])}</td></tr><tr><td>상품코드</td><td>${esc(r[0])}</td></tr></table>`;
+ $('dpick').textContent=picks.has(c)?'★ 후보에서 빼기':'☆ 취급 후보로 담기'}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=+b.dataset.i;only=false;saveUi();tabs();types();need([tab]);reset()});
+$('st').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st=b.dataset.k;chips();reset()});
+$('q').addEventListener('input',e=>{q=e.target.value.trim();reset()});
+$('ty').addEventListener('change',e=>{ty=e.target.value;reset()});
+$('so').addEventListener('change',e=>{so=e.target.value;reset()});
+$('more').addEventListener('click',()=>{shown+=60;draw()});
+$('onlyPick').addEventListener('click',()=>{only=!only;if(only)need([...new Set(items.filter(r=>picks.has(r[0])).map(r=>r[1]))]);reset()});
+$('copy').addEventListener('click',async()=>{const L=items.filter(r=>picks.has(r[0]));if(!L.length){toast('담은 후보가 없어요');return}
+ const t=['캐릭터\t상품코드\t상품명\t재고상태\t상품유형\t대리가/개\t소매가\t1세트 수량\t1세트 가격\t박스당 세트\t1박스 가격',...L.map(r=>[IPS[r[1]],r[0],r[5],r[2],r[4],r[6],r[7],r[8],r[9],r[10],r[11]].join('\t'))].join('\n');
+ try{await navigator.clipboard.writeText(t);toast(`${L.length}개 복사했어요. 시트에 붙여넣으세요`)}catch(e){toast('복사가 막혔어요')}});
+$('grid').addEventListener('load',e=>{const im=e.target;if(im.tagName!=='IMG')return;const c=im.closest('.c');if(!c||im.naturalHeight<im.naturalWidth*1.15)return;
+ const k=c.dataset.c;if(tallSet.has(k))return;tallSet.add(k);c.classList.add('tall');if(allOpen||opened.has(k)){c.classList.add('open');c.querySelector('.fold').textContent='접기 ▴'}},true);
+$('foldAll').addEventListener('click',()=>{allOpen=!allOpen;opened.clear();draw()});
+$('grid').addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f){const k=f.dataset.f,c=f.closest('.c'),o=!c.classList.contains('open');
+ if(allOpen){allOpen=false;for(const x of document.querySelectorAll('.c.open'))opened.add(x.dataset.c)}
+ o?opened.add(k):opened.delete(k);c.classList.toggle('open',o);f.textContent=o?'접기 ▴':'펼치기 ▾';$('foldAll').classList.remove('on');$('foldAll').textContent='긴 사진 모두 펼치기';if(!o)c.scrollIntoView({block:'nearest'});return}
+ const s=e.target.closest('[data-s]');if(s){toggle(s.dataset.s);return}
+ const z=e.target.closest('[data-z]');if(z){dlgFill(z.dataset.z);$('dlg').showModal()}});
+$('dpick').addEventListener('click',()=>dlgCode&&toggle(dlgCode));
+$('dclose').addEventListener('click',()=>$('dlg').close());
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+(async()=>{$('cnt').textContent='상품 목록 불러오는 중…';try{items=await (await fetch('items.json')).json()}catch(e){$('cnt').textContent='목록을 불러오지 못했어요. 새로고침해 주세요.';return}
+ for(const r of items)if(r[12])thumbs[r[0]]='img/'+r[0]+'.webp';IPS.forEach((_,i)=>loaded.add(i));if(tab<0||tab>=IPS.length)tab=0;tabs();chips();types();draw();need([tab])})();
+}
+</script>
+</body>
+</html>
